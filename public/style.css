@@ -1,0 +1,177 @@
+:root {
+  --bg: #0f1420;
+  --panel: #1a2233;
+  --border: #2c3a55;
+  --text: #e6ecf5;
+  --muted: #8b98b0;
+  --accent: #4da3ff;
+  --accent-soft: rgba(77, 163, 255, 0.25);
+  --error: #ff6b6b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 1.5rem 1rem 0.5rem;
+}
+header h1 { margin: 0; font-size: 1.6rem; }
+.subtitle { color: var(--muted); margin: 0.4rem 0 0; }
+
+main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 1rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+/* ---- Periodic table ---- */
+.periodic-table {
+  display: grid;
+  grid-template-columns: repeat(18, minmax(38px, 1fr));
+  grid-auto-rows: minmax(38px, auto);
+  gap: 3px;
+  width: min(100%, 980px);
+}
+
+.cell {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #222d44;
+  color: var(--text);
+  font-size: 0.72rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 1px;
+  line-height: 1.1;
+  transition: background 0.1s, transform 0.05s;
+}
+.cell:hover { background: var(--accent-soft); transform: scale(1.06); z-index: 2; }
+.cell .num { font-size: 0.52rem; color: var(--muted); }
+.cell.selected { background: var(--accent); color: #06121f; }
+.cell.selected .num { color: #06121f; }
+.cell.placeholder {
+  background: transparent;
+  border-style: dashed;
+  color: var(--muted);
+  cursor: default;
+  font-size: 0.6rem;
+}
+.cell.placeholder:hover { transform: none; background: transparent; }
+
+.legend {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  display: flex;
+  gap: 1rem;
+}
+.swatch {
+  display: inline-block;
+  width: 0.8em; height: 0.8em;
+  border-radius: 3px;
+  margin-right: 0.3em;
+  vertical-align: -0.1em;
+}
+.swatch.selected { background: var(--accent); }
+.swatch.hovered { background: var(--accent-soft); border: 1px solid var(--accent); }
+
+/* ---- Builder / result ---- */
+.builder-panel {
+  flex: 1 1 340px;
+  max-width: 480px;
+  min-width: 300px;
+}
+
+.formula-row { display: flex; gap: 0.5rem; }
+#formula-input {
+  flex: 1;
+  font-size: 1.3rem;
+  font-family: "Consolas", monospace;
+  padding: 0.55rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #101828;
+  color: var(--text);
+  outline: none;
+}
+#formula-input:focus { border-color: var(--accent); }
+#clear-btn {
+  background: #2a3550;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0 0.8rem;
+}
+#clear-btn:hover { background: #35436a; }
+
+.examples {
+  margin-top: 0.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.examples button {
+  background: #2a3550;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.examples button:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+.result { margin-top: 1rem; }
+.total {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.total .unit { font-size: 1rem; color: var(--muted); font-weight: 400; }
+
+.breakdown {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.8rem;
+  font-size: 0.9rem;
+}
+.breakdown th, .breakdown td {
+  text-align: left;
+  padding: 0.3rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  font-variant-numeric: tabular-nums;
+}
+.breakdown th { color: var(--muted); font-weight: 600; }
+.breakdown tr:last-child td { border-bottom: none; font-weight: 700; }
+
+.error { color: var(--error); margin-top: 0.6rem; font-size: 0.9rem; }
+.hidden { display: none; }

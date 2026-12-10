@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Molecular Weight Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Molecular Weight Calculator</h1>
+    <p class="subtitle">Click elements in the periodic table to build a formula, or type one directly.</p>
+  </header>
+
+  <main>
+    <section class="panel table-panel">
+      <div id="periodic-table" class="periodic-table" aria-label="Periodic table"></div>
+      <div class="legend">
+        <span><i class="swatch selected"></i> in formula</span>
+        <span><i class="swatch hovered"></i> hovered</span>
+      </div>
+    </section>
+
+    <section class="panel builder-panel">
+      <div class="formula-row">
+        <input id="formula-input" type="text" spellcheck="false"
+               placeholder="e.g. H2O, Ca(OH)2, CuSO4.5H2O" autocomplete="off">
+        <button id="clear-btn" title="Clear formula">✕</button>
+      </div>
+      <div class="examples">
+        <span>Examples:</span>
+        <button data-formula="H2O">Water</button>
+        <button data-formula="C6H12O6">Glucose</button>
+        <button data-formula="Ca(OH)2">Lime</button>
+        <button data-formula="CuSO4.5H2O">Copper sulfate</button>
+        <button data-formula="Al2(SO4)3">Alum</button>
+        <button data-formula="K4Fe(CN)6">Ferrocyanide</button>
+      </div>
+
+      <div id="result" class="result">
+        <div id="total" class="total">—</div>
+        <table id="breakdown" class="breakdown hidden">
+          <thead><tr><th>Element</th><th>Count</th><th>At. weight</th><th>Subtotal</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div id="error" class="error hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
