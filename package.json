@@ -1,0 +1,13 @@
+{
+  "name": "mwweb",
+  "version": "1.0.0",
+  "description": "Molecular weight calculator webapp with an interactive periodic table",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}
